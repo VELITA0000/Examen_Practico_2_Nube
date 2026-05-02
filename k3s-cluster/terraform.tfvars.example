@@ -1,0 +1,6 @@
+# Copiar a terraform.tfvars y ajustar si hace falta.
+# Por defecto el código ya usa t3.small (muchos labs deniegan t3.medium con explicit deny).
+# Si tu cuenta SÍ permite medium y quieres más CPU:
+# instance_type = "t3.medium"
+# availability_zone = "us-east-1a"
+# region = "us-east-1"
