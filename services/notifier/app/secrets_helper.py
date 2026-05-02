@@ -1,0 +1,15 @@
+import os
+from functools import lru_cache
+
+import boto3
+
+
+def _client():
+    region = os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION") or "us-east-1"
+    return boto3.client("secretsmanager", region_name=region)
+
+
+@lru_cache(maxsize=8)
+def get_secret_string(secret_id: str) -> str:
+    resp = _client().get_secret_value(SecretId=secret_id)
+    return resp["SecretString"]
