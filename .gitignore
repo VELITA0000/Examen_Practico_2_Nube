@@ -1,0 +1,13 @@
+.env
+k8s/.kube-console.env
+k8s/generated/*.yaml
+__pycache__/
+*.pyc
+.venv/
+
+# Terraform k3s (no subir estado ni llave)
+k3s-cluster/.terraform/
+k3s-cluster/*.tfstate
+k3s-cluster/*.tfstate.*
+k3s-cluster/k3s.pem
+k3s-cluster/crash.log
